@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>2026 選後各縣市小內閣名單</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"],[type="radio"]) { min-height: 2.25rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+  :root{
+    --bg:#f4f6f8; --surface:#ffffff; --surface2:#eceff3; --ink:#16202c; --muted:#5b6a7a; --line:#d5dce4;
+    --navy:#173a5e; --red:#b3352b; --amber:#9a6a00; --amber-bg:#fdf3d7; --green:#1e7a46; --green-bg:#e2f2e7;
+    --grey-bg:#e8ecf0; --kmt:#2b5ea7; --dpp:#2e8b57; --ind:#6b7280; --tpp:#4aa3a2;
+    --sky:#e7f0f8; --sc-far:#a9c0d4; --sc-mid:#8fb4a2; --sc-city:#7e97ad; --sc-tree:#5d9473;
+    --sc-river:#7fb0d8; --sc-terrace:#69a37e; --sc-cloud:#ffffff; --train-body:#eef3f6;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0e141c; --surface:#17212d; --surface2:#1f2c3c; --ink:#e8eef5; --muted:#9db0c3; --line:#2c3c4f;
+      --navy:#8fb8dd; --amber-bg:#3a2f10; --green-bg:#123524; --grey-bg:#26313f;
+      --sky:#16283c; --sc-far:#2e4a66; --sc-mid:#274435; --sc-city:#3a5872; --sc-tree:#3c7a56;
+      --sc-river:#35648c; --sc-terrace:#3c7a56; --sc-cloud:#aebfd2; --train-body:#cfdce8; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.65;font-size:16px}
+  a{color:var(--navy);text-underline-offset:3px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 16px 48px}
+  header.top{padding:30px 0 8px}
+  h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(1.7rem,5.4vw,2.7rem);line-height:1.25;margin:0 0 6px}
+  .subtitle{margin:0 0 4px;font-size:.92rem;color:var(--muted);line-height:1.35}
+  .updated{margin:0 0 0;font-size:.76rem;color:var(--muted);letter-spacing:.02em;line-height:1.3}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0 4px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:7px 10px;display:flex;align-items:center;justify-content:center;gap:7px;min-width:0}
+  .stat b{display:inline-block;font-family:"Noto Serif TC",serif;font-size:1.3rem;line-height:1;flex:none}
+  .stat span{font-size:.78rem;line-height:1.3;color:var(--muted)}
+  h2{font-family:"Noto Serif TC",serif;font-size:1.35rem;margin:34px 0 12px;padding-bottom:8px;border-bottom:3px solid var(--ink)}
+  .confirmed{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--green);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+  .confirmed h3{margin:0 0 6px;font-size:1.05rem}
+  .names{list-style:none;margin:6px 0;padding:0}
+  .names li{padding:7px 0;border-top:1px dashed var(--line)}
+  .names li:first-child{border-top:none}
+  .role{font-weight:700;color:var(--navy);white-space:nowrap}
+  .note{font-size:.88rem;color:var(--muted)}
+  .timeline{list-style:none;margin:0;padding:0}
+  .timeline li{display:flex;gap:12px;padding:9px 0;border-top:1px dashed var(--line);flex-wrap:wrap}
+  .timeline li:first-child{border-top:none}
+  .tdate{font-weight:900;color:var(--red);min-width:7.5em}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:.9rem;color:var(--muted);margin:2px 0 4px}
+  .legend .item{display:inline-flex;align-items:center;gap:6px}
+  .legend .dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+  .dot-kmt{background:var(--kmt)} .dot-dpp{background:var(--dpp)} .dot-ind{background:var(--ind)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card[data-party="kmt"]{border-top:6px solid var(--kmt)}
+  .card[data-party="dpp"]{border-top:6px solid var(--dpp)}
+  .card[data-party="ind"]{border-top:6px solid var(--ind)}
+  .confirmed.p-kmt{border-left-color:var(--kmt)}
+  .confirmed.p-dpp{border-left-color:var(--dpp)}
+  .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+  .card h3{font-family:"Noto Serif TC",serif;font-size:1.3rem;margin:0}
+  .mayor{font-size:1rem;margin:2px 0 0}
+  .badges{display:flex;gap:6px;flex-wrap:wrap}
+  .badge{font-size:.78rem;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+  .b-partial{background:var(--green-bg);color:var(--green)}
+  .b-none{background:var(--grey-bg);color:var(--muted)}
+  .b-soon{background:var(--amber-bg);color:var(--amber)}
+  .b-kmt{background:#dbe7f5;color:#1d4e89}.b-dpp{background:#d9efe2;color:#17693f}.b-ind{background:#e5e7eb;color:#4b5563}
+  @media (prefers-color-scheme: dark){ .b-kmt{background:#1d3550;color:#a9c8ec}.b-dpp{background:#14382a;color:#8fd3ab}.b-ind{background:#2a3138;color:#c3cad2} }
+  .card h4{font-size:.92rem;margin:14px 0 4px;color:var(--navy)}
+  .card ul{margin:4px 0;padding-left:1.25em}
+  .card li{margin:3px 0}
+  .rumor{background:var(--surface2);border-radius:10px;padding:10px 12px;margin-top:12px;font-size:.9rem}
+  .rumor b{color:var(--amber)}
+  .src{font-size:.82rem;color:var(--muted);margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+  .src a{margin-right:4px}
+  /* 局處長說明：文字間距縮一半（行距的留白減半、段落與條列間距減半） */
+  .card p,.card li,.confirmed p,.confirmed li,.card .rumor{line-height:1.33}
+  .card p,.confirmed p{margin-top:.5em;margin-bottom:.5em}
+  .card .src,.confirmed .src{line-height:1.65;margin-top:12px}
+  .card h4{margin:7px 0 2px}
+  .card ul{margin:2px 0}
+  .card li{margin:1.5px 0}
+  .confirmed h3{margin-bottom:3px}
+  .names{margin:3px 0}
+  .names li{padding:3.5px 0}
+  .rumor{margin-top:6px;padding-top:5px;padding-bottom:5px}
+  footer{margin-top:36px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:.9rem;color:var(--muted)}
+  footer b{color:var(--ink)}
+  @media (max-width:720px){ .stats{grid-template-columns:repeat(3,minmax(0,1fr))} .grid{grid-template-columns:1fr} }
+
+  /* ── 俏皮小動畫（手機也看得到，連續輕快律動） ─────────── */
+  @keyframes titleBounce{
+    0%,100%{transform:translateY(0) rotate(0deg)}
+    20%{transform:translateY(-5px) rotate(-.5deg)}
+    40%{transform:translateY(0) rotate(0deg)}
+    60%{transform:translateY(-3px) rotate(.5deg)}
+    80%{transform:translateY(0) rotate(0deg)}
+  }
+  @keyframes statPop{
+    0%{opacity:0;transform:translateY(14px) scale(.88) rotate(-1deg)}
+    65%{opacity:1;transform:translateY(-3px) scale(1.04) rotate(.6deg)}
+    100%{opacity:1;transform:translateY(0) scale(1) rotate(0deg)}
+  }
+  @keyframes badgeBob{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-3px)}
+  }
+  @keyframes playfulPop{
+    0%{opacity:0;transform:translateY(22px) scale(.93) rotate(-.7deg)}
+    60%{opacity:1;transform:translateY(-5px) scale(1.02) rotate(.5deg)}
+    100%{opacity:1;transform:translateY(0) scale(1) rotate(0deg)}
+  }
+  @keyframes wiggleOnce{
+    0%,100%{transform:rotate(0deg) scale(1)}
+    25%{transform:rotate(-3deg) scale(1.06)}
+    75%{transform:rotate(3deg) scale(1.06)}
+  }
+  @keyframes dateWiggle{
+    0%,100%{transform:rotate(0deg)}
+    50%{transform:rotate(-1.2deg) translateY(-1px)}
+  }
+  h1{display:inline-block}
+  header.top{position:relative}
+  .stats .stat{animation:statPop .75s cubic-bezier(.34,1.56,.64,1) both}
+  .stats .stat:nth-child(2){animation-delay:.13s}
+  .stats .stat:nth-child(3){animation-delay:.26s}
+  .stat b{animation:badgeBob 2.8s ease-in-out infinite}
+  .stats .stat:nth-child(2) b{animation-delay:.35s}
+  .stats .stat:nth-child(3) b{animation-delay:.7s}
+  .badge{display:inline-block;animation:badgeBob 3.1s ease-in-out infinite}
+  .badges .badge:nth-child(2){animation-delay:.4s}
+  .badges .badge:nth-child(3){animation-delay:.8s}
+  .timeline .tdate{display:inline-block;animation:dateWiggle 3.6s ease-in-out infinite}
+  .card,.confirmed{transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease}
+  .pop-in{animation:playfulPop .68s cubic-bezier(.34,1.56,.64,1) both}
+  @media (hover:hover){
+    .card:hover,.confirmed:hover{transform:translateY(-3px) rotate(-.25deg)}
+    .confirmed h3:hover,.card h3:hover{animation:wiggleOnce .45s ease-in-out}
+  }
+  @media (max-width:720px){
+    .badge{animation-duration:2.6s}
+  }
+  /* 尊重系統「減少動態」設定：關閉所有俏皮動畫 */
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+    h1,.stat b,.badge,.timeline .tdate{animation:none !important;transform:none !important}
+    .pop-in{animation:none !important}
+  }
+
+  /* ── 手機優先微調 ─────────────────────────── */
+  @media (max-width:720px){
+    .wrap{padding:0 12px 40px}
+    header.top{padding:22px 0 4px}
+    .stats{gap:5px}
+    .stat{padding:6px 6px;gap:5px}
+    .stat b{font-size:1.15rem}
+    .stat span{font-size:.72rem;line-height:1.25}
+    .card{padding:15px 14px}
+    .confirmed{padding:14px 14px}
+    .tdate{min-width:6.2em}
+    h2{font-size:1.22rem;margin:28px 0 10px}
+  }
+
+  /* ── 標題背景：淡淡的城市印象（山・雲・河・梯田・樹・捷運） ── */
+  header.top{overflow:hidden;padding-bottom:26px;background:linear-gradient(180deg,var(--sky) 0%,transparent 82%)}
+  header.top>*:not(.scene){position:relative;z-index:1}
+  .scene{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .sc-far{fill:var(--sc-far);opacity:.5}
+  .sc-mid{fill:var(--sc-mid);opacity:.55}
+  .sc-hill{fill:var(--sc-mid);opacity:.32}
+  .sc-terrace path{fill:none;stroke:var(--sc-terrace);stroke-width:5;stroke-linecap:round;opacity:.5}
+  .sc-river{fill:none;stroke:var(--sc-river);stroke-width:15;stroke-linecap:round;opacity:.45}
+  .sc-river-hl{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;opacity:.35;stroke-dasharray:5 16;animation:riverFlow 2.8s linear infinite}
+  @keyframes riverFlow{to{stroke-dashoffset:-42}}
+  .tree-u{fill:var(--sc-tree);opacity:.65}
+  .sc-city{fill:var(--sc-city);opacity:.6}
+  .sc-via{fill:var(--sc-city);opacity:.5}
+  .cloud{fill:var(--sc-cloud);opacity:.85}
+  @media (prefers-color-scheme: dark){ .cloud{opacity:.28} .sc-river-hl{opacity:.18} }
+  .cl1{animation:cloudDrift 14s ease-in-out infinite}
+  .cl2{animation:cloudDrift2 19s ease-in-out infinite}
+  .cl3{animation:cloudDrift 11s ease-in-out infinite}
+  @keyframes cloudDrift{0%,100%{transform:translateX(0)}50%{transform:translateX(56px)}}
+  @keyframes cloudDrift2{0%,100%{transform:translateX(0)}50%{transform:translateX(-48px)}}
+  /* 捷運方向由頁尾 script 每次隨機決定（水平，左→右／右→左）；起始先停在畫面外 */
+  .mrt{transform:translate(-400px,0)}
+  .mrt-bob{animation:mrtBob .7s ease-in-out infinite alternate}
+  @keyframes mrtBob{from{transform:translateY(0)}to{transform:translateY(-1.2px)}}
+  .mrt-body{fill:var(--train-body)}
+  .mrt-win{fill:#33506b;opacity:.5}
+  .mrt-stripe{fill:#1f7a8c;opacity:.9}
+  .mrt-light{fill:#ffcf5c}
+  .mrt-bogie{fill:#5a6b78;opacity:.55}
+  /* 熱氣球：靜態起始點先停在天空中央（不論桌機或手機都看得到），頁尾 script 一執行就接手動畫 */
+  .balloon{transform:translate(700px,110px)}
+  .balloon-bob{animation:balloonBob 4.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 40%}
+  @keyframes balloonBob{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-13px) rotate(3deg)}}
+  .balloon-a{fill:#d45d3d}
+  .balloon-b{fill:#e99a3c}
+  .balloon-c{fill:#f2d492}
+  .balloon-band{fill:#b3352b;opacity:.85}
+  .balloon-basket{fill:#7a5230}
+  .balloon-rope{stroke:#6b5540;stroke-width:1.6;fill:none;opacity:.65;stroke-linecap:round}
+  .balloon-hl{fill:#fff;opacity:.32}
+  @media (prefers-reduced-motion: reduce){
+    .cloud,.mrt-bob,.sc-river-hl,.balloon-bob{animation:none !important}
+    .mrt,.balloon{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <svg class="scene" viewBox="0 0 1440 276" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <defs>
+      <g id="ptree">
+        <rect x="-2.2" y="-13" width="4.4" height="13" rx="1"/>
+        <circle cx="0" cy="-25" r="11"/>
+        <circle cx="-9.5" cy="-17" r="7.5"/>
+        <circle cx="9.5" cy="-17" r="7.5"/>
+      </g>
+      <clipPath id="balloonClip"><path d="M0,-40 C17,-40 29,-24 29,-3 C29,13 16,22 7,27 L-7,27 C-16,22 -29,13 -29,-3 C-29,-24 -17,-40 0,-40 Z"/></clipPath>
+    </defs>
+    <!-- 遠山 -->
+    <path class="sc-far" d="M0,196 L150,118 L268,168 L402,96 L520,158 L648,104 L782,176 L918,116 L1064,182 L1206,108 L1330,168 L1440,128 L1440,300 L0,300 Z"/>
+    <!-- 雲 -->
+    <g class="cloud cl1"><ellipse cx="228" cy="54" rx="54" ry="17"/><ellipse cx="262" cy="43" rx="38" ry="14"/><ellipse cx="194" cy="45" rx="30" ry="12"/></g>
+    <g class="cloud cl2"><ellipse cx="762" cy="40" rx="64" ry="18"/><ellipse cx="802" cy="29" rx="42" ry="15"/><ellipse cx="716" cy="31" rx="34" ry="12"/></g>
+    <g class="cloud cl3"><ellipse cx="1186" cy="66" rx="48" ry="15"/><ellipse cx="1218" cy="57" rx="33" ry="12"/><ellipse cx="1154" cy="58" rx="26" ry="10"/></g>
+    <!-- 熱氣球（一打開就出場，低空慢速飄過天空） -->
+    <g class="balloon"><g class="balloon-scale"><g class="balloon-bob">
+      <g clip-path="url(#balloonClip)">
+        <rect class="balloon-a" x="-29" y="-40" width="58" height="67"/>
+        <rect class="balloon-b" x="-19" y="-40" width="38" height="67"/>
+        <rect class="balloon-c" x="-8" y="-40" width="16" height="67"/>
+        <rect class="balloon-band" x="-29" y="18" width="58" height="5"/>
+      </g>
+      <path d="M0,-40 C17,-40 29,-24 29,-3 C29,13 16,22 7,27 L-7,27 C-16,22 -29,13 -29,-3 C-29,-24 -17,-40 0,-40 Z" fill="none" stroke="#a34a30" stroke-width="1.4" opacity=".45"/>
+      <ellipse class="balloon-hl" cx="-11" cy="-22" rx="7" ry="12" transform="rotate(-14 -11 -22)"/>
+      <path class="balloon-rope" d="M-7,27 L-5.5,37 M7,27 L5.5,37 M-2,27 L-1.5,37 M2,27 L1.5,37"/>
+      <rect class="balloon-basket" x="-7" y="37" width="14" height="10" rx="2"/>
+      <rect x="-7" y="40.5" width="14" height="1.6" fill="#5d3d22" opacity=".7"/>
+    </g></g></g>
+    <!-- 右側山坡與近景丘陵 -->
+    <path class="sc-hill" d="M1006,300 L1006,240 Q1230,182 1440,166 L1440,300 Z"/>
+    <path class="sc-mid" d="M0,244 Q200,208 430,234 T900,240 Q1150,216 1440,240 L1440,300 L0,300 Z"/>
+    <!-- 梯田 -->
+    <g class="sc-terrace">
+      <path d="M1036,260 Q1246,214 1436,208"/>
+      <path d="M1064,244 Q1258,200 1436,194"/>
+      <path d="M1096,229 Q1274,187 1436,181"/>
+      <path d="M1132,215 Q1292,175 1436,169"/>
+    </g>
+    <!-- 河 -->
+    <path class="sc-river" d="M588,170 C556,208 636,224 600,254 C572,278 614,290 606,302"/>
+    <path class="sc-river-hl" d="M588,170 C556,208 636,224 600,254 C572,278 614,290 606,302"/>
+    <!-- 樹 -->
+    <use href="#ptree" class="tree-u" transform="translate(516,254) scale(1.05)"/>
+    <use href="#ptree" class="tree-u" transform="translate(560,260) scale(.78)"/>
+    <use href="#ptree" class="tree-u" transform="translate(700,252) scale(1.18)"/>
+    <use href="#ptree" class="tree-u" transform="translate(744,258) scale(.85)"/>
+    <use href="#ptree" class="tree-u" transform="translate(876,250) scale(1)"/>
+    <use href="#ptree" class="tree-u" transform="translate(952,256) scale(.88)"/>
+    <!-- 城市天際線 -->
+    <g class="sc-city">
+      <rect x="2" y="208" width="46" height="64"/>
+      <rect x="54" y="228" width="34" height="44"/>
+      <rect x="94" y="188" width="52" height="84"/>
+      <rect x="152" y="220" width="30" height="52"/>
+      <path d="M192,272 L200,182 L205,158 L208,146 L211,158 L216,182 L224,272 Z"/>
+      <rect x="207.2" y="124" width="1.8" height="24"/>
+      <rect x="230" y="214" width="40" height="58"/>
+      <rect x="276" y="232" width="28" height="40"/>
+      <rect x="310" y="200" width="48" height="72"/>
+      <rect x="364" y="224" width="34" height="48"/>
+      <rect x="404" y="210" width="44" height="62"/>
+      <rect x="454" y="234" width="30" height="38"/>
+    </g>
+    <!-- 高架橋（軌道以下截掉，不畫橋柱與下方地面） -->
+    <g class="sc-via">
+      <rect x="0" y="270" width="1440" height="5"/>
+    </g>
+    <!-- 捷運（小台、三節車廂） -->
+    <g class="mrt"><g class="mrt-dir"><g class="mrt-bob"><g transform="translate(0,240)">
+      <!-- 車廂 1 -->
+      <rect class="mrt-body" x="4" y="4" width="54" height="26" rx="5"/>
+      <rect class="mrt-win" x="10" y="9" width="11" height="8" rx="2"/>
+      <rect class="mrt-win" x="25" y="9" width="11" height="8" rx="2"/>
+      <rect class="mrt-win" x="40" y="9" width="11" height="8" rx="2"/>
+      <rect class="mrt-bogie" x="14" y="30" width="16" height="4" rx="2"/>
+      <rect class="mrt-bogie" x="38" y="30" width="16" height="4" rx="2"/>
+      <!-- 車廂 2 -->
+      <rect class="mrt-body" x="62" y="4" width="54" height="26" rx="5"/>
+      <rect class="mrt-win" x="68" y="9" width="11" height="8" rx="2"/>
+      <rect class="mrt-win" x="83" y="9" width="11" height="8" rx="2"/>
+      <rect class="mrt-win" x="98" y="9" width="11" height="8" rx="2"/>
+      <rect class="mrt-bogie" x="72" y="30" width="16" height="4" rx="2"/>
+      <rect class="mrt-bogie" x="96" y="30" width="16" height="4" rx="2"/>
+      <!-- 車頭車廂 -->
+      <path class="mrt-body" d="M120,9 Q120,4 125,4 L168,4 Q186,4 196,16 Q200,21 198,25 Q196,30 188,30 L125,30 Q120,30 120,25 Z"/>
+      <rect class="mrt-win" x="126" y="9" width="11" height="8" rx="2"/>
+      <rect class="mrt-win" x="141" y="9" width="11" height="8" rx="2"/>
+      <path class="mrt-win" d="M158,9 L172,9 Q184,9 192,16 L158,17 Z"/>
+      <rect class="mrt-bogie" x="130" y="30" width="16" height="4" rx="2"/>
+      <rect class="mrt-bogie" x="168" y="30" width="16" height="4" rx="2"/>
+      <!-- 車身腰線（三節貫通） -->
+      <path class="mrt-stripe" d="M5,21 L197,21 L197,24 Q196,27 190,27 L10,27 Q5,27 5,24 Z"/>
+      <circle class="mrt-light" cx="193" cy="19" r="2.2"/>
+    </g></g></g></g>
+  </svg>
+  <h1>2026選後各縣市小內閣</h1>
+  <p class="updated">更新時間：2026年12月11日 13:44</p>
+  <p class="subtitle">由AI收集媒體報導，僅供參考</p>
+  <div class="stats">
+    <div class="stat"><b>0</b><span>縣市全公布</span></div>
+    <div class="stat"><b>3</b><span>部分公布：高雄、基隆、南投</span></div>
+    <div class="stat"><b>19</b><span>尚未公布（含 2 縣驗票中）</span></div>
+  </div>
+</header>
+
+<h2>已證實公布的人事（僅 3 縣市）</h2>
+
+<section class="confirmed p-dpp">
+  <h3>高雄市 — 賴瑞隆（民進黨）・12 月 10 日公布副市長 3 人</h3>
+  <ul class="names">
+    <li><span class="role">副市長</span> 楊明州 <span class="note">— 曾任工務局長、秘書長、副市長及代理市長，回任</span></li>
+    <li><span class="role">副市長</span> 羅達生 <span class="note">— 現任副市長，留任</span></li>
+    <li><span class="role">副市長</span> 郭添貴 <span class="note">— 現任一卡通董事長，曾任市府秘書長、交通部航港局長、臺灣港務公司總經理</span></li>
+  </ul>
+  <p class="note">局處首長尚未公布。原副市長林欽榮因家庭因素婉拒留任；李懷仁去留未定。</p>
+  <p class="src">三家媒體查證（楊明州、羅達生、郭添貴）：<a href="https://www.cna.com.tw/news/aloc/202612100320.aspx" target="_blank" rel="noopener">中央社 2026-12-10</a>、<a href="https://news.ltn.com.tw/news/kaohsiung/breakingnews/5669357" target="_blank" rel="noopener">自由時報 2026-12-10</a>、<a href="https://udn.com/news/amp/story/125082/9932868" target="_blank" rel="noopener">聯合報 2026-12-10</a></p>
+</section>
+
+<section class="confirmed p-kmt">
+  <h3>基隆市 — 謝國樑（國民黨，連任）・12 月 4 日公布</h3>
+  <ul class="names">
+    <li><span class="role">副市長</span> 邱佩琳 <span class="note">— 民眾黨籍，留任</span></li>
+    <li><span class="role">兒童及少年事務處長</span> 林廷翰 <span class="note">— <b>已婉拒、不就任</b>：12 月 4 日獲邀，12 月 6 日宣布婉拒，先回歸學業完成碩士論文；謝國樑表示尊重，接任人選尚未公布</span></li>
+    <li><span class="role">社會處長</span> 呂謦煒 <span class="note">— 由民政處長轉任；民政處長人選待公布</span></li>
+    <li><span class="role">工策會副總幹事</span> 呂承祐 <span class="note">— 民眾黨籍；此職非局處首長</span></li>
+  </ul>
+  <p class="note">其餘局處調整未完整公布。</p>
+  <p class="src">三家媒體查證（邱佩琳留任、呂謦煒轉任社會處長、呂承祐任工策會副總幹事、林廷翰獲邀）：<a href="https://news.ltn.com.tw/news/politics/breakingnews/5662821" target="_blank" rel="noopener">自由時報 2026-12-04</a>、<a href="https://udn.com/news/story/125082/9921253?from=udn-relatednews_ch2" target="_blank" rel="noopener">聯合報 2026-12-04</a>、<a href="https://www.chinatimes.com/realtimenews/20261204002679-260407" target="_blank" rel="noopener">中國時報 2026-12-04</a></p>
+  <p class="src">林廷翰婉拒三家媒體查證：<a href="https://www.cna.com.tw/news/aloc/202612060052.aspx" target="_blank" rel="noopener">中央社 2026-12-06</a>、<a href="https://news.ltn.com.tw/news/Keelung/breakingnews/5664532" target="_blank" rel="noopener">自由時報 2026-12-06</a>、<a href="https://www.rti.org.tw/news?uid=3&pid=1055810" target="_blank" rel="noopener">中央廣播電臺 2026-12-06</a></p>
+</section>
+
+<section class="confirmed p-kmt">
+  <h3>南投縣 — 許淑華（國民黨，連任）・新增副縣長 1 人</h3>
+  <ul class="names">
+    <li><span class="role">副縣長（新增第二副縣長）</span> 董正宗 <span class="note">— 富帥企業董事長、中華民國工業區廠商聯合總會副理事長，南投首位企業界副縣長；上任後先督導教育、地政、衛生、建設、警政、消防 6 局處</span></li>
+    <li><span class="role">副縣長</span> 王瑞德 <span class="note">— 原副縣長，續任</span></li>
+  </ul>
+  <p class="note">其餘人事大致維持現狀，無局處首長新名單；計畫處長邱紹偉當選鹿谷鄉長後的遺缺尚未安排。</p>
+  <p class="src">三家媒體查證（董正宗出任第二副縣長、王瑞德續任）：<a href="https://www.cna.com.tw/news/aloc/202612020052.aspx" target="_blank" rel="noopener">中央社 2026-12-02</a>、<a href="https://udn.com/news/story/7325/9915179?from=udn-relatednews_ch2" target="_blank" rel="noopener">聯合報 2026-12-02</a>、<a href="https://www.ettoday.net/news/20261202/3282070.htm" target="_blank" rel="noopener">ETtoday 2026-12-02</a></p>
+</section>
+
+<h2>22 縣市逐一明細</h2>
+<p class="legend">卡片上緣顏色代表縣市長所屬政黨：
+  <span class="item"><span class="dot dot-kmt"></span>中國國民黨</span>
+  <span class="item"><span class="dot dot-dpp"></span>民主進步黨</span>
+  <span class="item"><span class="dot dot-ind"></span>無黨籍</span>
+</p>
+
+<div class="grid" id="grid">
+
+<article class="card" data-status="none" data-party="kmt" data-text="臺北市 蔣萬安 林奕華 姚淑文 湯志民">
+  <div class="card-head"><div><h3>臺北市</h3><p class="mayor">市長：<b>蔣萬安</b>（連任）</p></div>
+  <div class="badges"><span class="badge b-kmt">國民黨</span><span class="badge b-none">尚未公布</span></div></div>
+  <h4>副市長 / 局處長</h4><p>尚未公布，無已證實名單。</p>
+  <div class="rumor"><b>傳聞／未證實：</b>社會局長姚淑文、教育局長湯志民、衛生局長黃建華、資訊局長趙式隆、文化局長蔡詩萍、工務局長黃一平、民政局長陳永德等 9 人被點名可能異動，副市長林奕華亦被點名；蔣萬安 12/9 受訪稱林奕華「非常優秀」，小內閣「確定了會跟大家報告」。張溫德是否轉往新北市亦僅為傳聞。</div>
+  <p class="src">來源：<a href="https://news.ltn.com.tw/news/politics/breakingnews/5660391" target="_blank" rel="noopener">自由時報 2026-12-02</a>、<a href="https://www.nownews.com/news/6899375" target="_blank" rel="noopener">NOWnews</a></p>
+</article>
+
+<article class="card" data-status="none" data-party="kmt" data-text="新北市 李四川 劉和然 朱惕之 林茂盛">
+  <div class="card-head"><div><h3>新北市</h3><p class="mayor">市長：<b>李四川</b></p></div>
+  <div class="badges"><span class="badge b-kmt">國民黨</span><span class="badge b-soon">預定 12/18 前</span><span class="badge b-none">尚未公布</span></div></div>
+  <h4>副市長 / 局處長</h4><p>尚未公布。李四川 12/5 表示人事「會早於 18 日前公布」，3 名副市長人選徵詢中。交通局、水利局、衛生局、教育局等局長已有退休規劃，皆待新名單。</p>
+  <div class="rumor"><b>傳聞／未證實：</b>現任副市長劉和然留任呼聲高；另傳宜蘭代理縣長林茂盛、新北市副秘書長朱惕之等人選，皆未獲證實。</div>
+  <p class="src">來源：<a href="https://www.cna.com.tw/tag/23941/" target="_blank" rel="noopener">中央社 2026-12-05</a>、<a href="https://news.ltn.com.tw/news/politics/breakingnews/5666186" target="_blank" rel="noopener">自由時報 2026-12-08</a></p>
+</article>
+
+<article class="card" data-status="none" data-party="kmt" data-text="桃園市 張善政 蘇俊賓 王明鉅">
+  <div class="card-head"><div><h3>桃園市</h3><p class="mayor">市長：<b>張善政</b>（連任）</p></div>
+  <div class="badges"><span class="badge b-kmt">國民黨</span><span class="badge b-none">尚未公布</span></div></div>
+  <h4>副市長 / 局處長</h4><p>截至 12/11，未見新任期人事公布。</p>
+  <p class="note">現任副市長蘇俊賓、王明鉅為 2022 年首次當選時公布，新任期是否留任未獲確認，不列為新公布名單。</p>
+  <p class="src">來源：<a href="https://www.cna.com.tw/tag/13706/" target="_blank" rel="noopener">中央社（張善政人事背景）</a></p>
+</article>
+
+<article class="card" data-status="none" data-party="dpp" data-text="臺中市 何欣純 邱太三 吳欣席 林靜儀 呂建德 黃國榮">
+  <div class="card-head"><div><h3>臺中市</h3><p class="mayor">市長：<b>何欣純</b></p></div>
+  <div class="badges"><span class="badge b-dpp">民進黨</span><span class="badge b-soon">預計 12/12 第一波</span><span class="badge b-none">尚未公布</span></div></div>
+  <h4>副市長 / 局處長</h4><p>尚未公布。前法務部長邱太三已確定擔任交接小組召集人（非副市長任命，邱本人多次否認將任副市長）。何欣純曾表態有意留任現任副市長黃國榮，黃以年近七旬為由建議交棒。</p>
+  <div class="rumor"><b>傳聞／未證實：</b>衛福部次長林靜儀、呂建德可能出任副市長；衛生局長傳由前新竹市衛生局長、眼科醫師吳欣席出任，團隊未證實，僅稱一、兩天內公布。</div>
+  <p class="src">來源：<a href="https://udn.com/news/story/6656/9933558" target="_blank" rel="noopener">聯合報 2026-12-11</a>、<a href="https://news.ltn.com.tw/news/politics/breakingnews/5669281" target="_blank" rel="noopener">自由時報 2026-12-10</a>、<a href="https://news.tvbs.com.tw/politics/4060341" target="_blank" rel="noopener">TVBS</a></p>
+</article>
+
+<article class="card" data-status="none" data-party="dpp" data-text="臺南市 陳亭妃 趙卿惠 姜淋煌 葉澤山">
+  <div class="card-head"><div><h3>臺南市</h3><p class="mayor">市長：<b>陳亭妃</b>（臺南首位女性市長）</p></div>
+  <div class="badges"><span class="badge b-dpp">民進黨</span><span class="badge b-soon">12/11 起陸續公布</span><span class="badge b-none">尚未公布</span></div></div>
+  <h4>副市長 / 局處長</h4><p>截至 12/11 中午尚未公布姓名。陳亭妃 12/10 預告 12/11 舉行首波記者會、之後每天陸續公布，由各局處首長親自報告施政亮點；方向為「新舊融合」、用人「不分性別、重視能力」。</p>
+  <p class="note">已知離任者：副市長趙卿惠、教育局長、社會局長確定離開；副市長姜淋煌、前副市長現任副秘書長葉澤山是否留任未定。</p>
+  <p class="src">來源：<a href="https://news.cts.com.tw/cts/local/202612/202612103110627.html" target="_blank" rel="noopener">華視 2026-12-10</a>、<a href="https://udn.com/news/story/125082/9931796" target="_blank" rel="noopener">聯合報 2026-12-10</a>、<a href="https://www.setn.com/ampnews/1952682" target="_blank" rel="noopener">三立新聞網 2026-12-10</a></p>
+</article>
+
+<article class="card partial" data-status="partial" data-party="dpp" data-text="高雄市 賴瑞隆 楊明州 羅達生 郭添貴 林欽榮 李懷仁">
+  <div class="card-head"><div><h3>高雄市</h3><p class="mayor">市長：<b>賴瑞隆</b></p></div>
+  <div class="badges"><span class="badge b-dpp">民進黨</span><span class="badge b-partial">部分公布</span></div></div>
+  <h4>副市長（12/10 已公布）</h4>
+  <ul><li><b>楊明州</b> — 曾任工務局長、秘書長、副市長及代理市長，回任</li><li><b>羅達生</b> — 現任副市長，留任</li><li><b>郭添貴</b> — 現任一卡通董事長，曾任市府秘書長、交通部航港局長、臺灣港務公司總經理</li></ul>
+  <p>賴瑞隆稱三人「熟高雄、熟市政」，上任第一天即可無縫接軌。原副市長林欽榮因家庭因素婉拒留任；李懷仁去留未定。</p>
+  <h4>局處長</h4><p>尚未公布。賴瑞隆稱不少局處首長已點頭留任，傳 28 位政務局處首長中 6 至 7 成留任，但無正式名單；環保局長張瑞琿傳將高升環境部，未證實。</p>
+  <p class="src">三家媒體查證：<a href="https://www.cna.com.tw/news/aloc/202612100320.aspx" target="_blank" rel="noopener">中央社 2026-12-10</a>、<a href="https://news.ltn.com.tw/news/kaohsiung/breakingnews/5669357" target="_blank" rel="noopener">自由時報 2026-12-10</a>、<a href="https://udn.com/news/amp/story/125082/9932868" target="_blank" rel="noopener">聯合報 2026-12-10</a></p>
+</article>
+
+<article class="card partial" data-status="partial" data-party="kmt" data-text="基隆市 謝國樑 邱佩琳 林廷翰 呂謦煒 呂承祐">
+  <div class="card-head"><div><h3>基隆市</h3><p class="mayor">市長：<b>謝國樑</b>（連任）</p></div>
+  <div class="badges"><span class="badge b-kmt">國民黨</span><span class="badge b-partial">部分公布</span></div></div>
+  <h4>副市長（12/4 已公布）</h4>
+  <ul><li><b>邱佩琳</b> — 民眾黨籍，留任</li></ul>
+  <h4>局處長（12/4 已公布）</h4>
+  <ul><li><b>兒童及少年事務處長 林廷翰</b> — <b>已婉拒、不就任</b>：24 歲，民眾黨籍市議員落選頭，12/4 獲邀、12/6 宣布婉拒，先回歸學業完成碩士論文，接任人選尚未公布</li><li><b>社會處長 呂謦煒</b> — 由民政處長轉任；民政處長人選待公布</li></ul>
+  <p class="note">另民眾黨呂承祐將任工商發展投資策進會副總幹事（非局處首長）。其餘局處調整未完整公布。</p>
+  <p class="src">三家媒體查證（公布人事）：<a href="https://news.ltn.com.tw/news/politics/breakingnews/5662821" target="_blank" rel="noopener">自由時報 2026-12-04</a>、<a href="https://udn.com/news/story/125082/9921253?from=udn-relatednews_ch2" target="_blank" rel="noopener">聯合報 2026-12-04</a>、<a href="https://www.chinatimes.com/realtimenews/20261204002679-260407" target="_blank" rel="noopener">中國時報 2026-12-04</a></p>
+  <p class="src">林廷翰婉拒三家媒體查證：<a href="https://www.cna.com.tw/news/aloc/202612060052.aspx" target="_blank" rel="noopener">中央社 2026-12-06</a>、<a href="https://news.ltn.com.tw/news/Keelung/breakingnews/5664532" target="_blank" rel="noopener">自由時報 2026-12-06</a>、<a href="https://www.rti.org.tw/news?uid=3&pid=1055810" target="_blank" rel="noopener">中央廣播電臺 2026-12-06</a></p>
+</article>
+
+<article class="card" data-status="none" data-party="ind" data-text="新竹市 高虹安 林琨瀚 施淑婷 張治祥">
+  <div class="card-head"><div><h3>新竹市</h3><p class="mayor">市長：<b>高虹安</b>（連任，民眾黨支持）</p></div>
+  <div class="badges"><span class="badge b-ind">無黨籍</span><span class="badge b-none">尚未公布</span></div></div>
+  <h4>副市長 / 局處長</h4><p>尚未公布新任期人事。第 2 位副市長仍缺額，市府內部人事調整將在 12/25 就職前決定。</p>
+  <p class="note">現任副市長林琨瀚於 2026 年 3 月 10 日就任，屬現任職務、非選後新公布。12/7 起高虹安率秘書長張治祥及行政、教育、城銷、工務、社會、衛生、交通、民政、地政、產發等 10 位現任局處首長赴韓參訪 5 天，皆為現任、非新任命。</p>
+  <div class="rumor"><b>傳聞／未證實：</b>前民政處長施淑婷傳將回鍋任一級主管，市府回應「目前沒有人事異動」。</div>
+  <p class="src">來源：<a href="https://news.ltn.com.tw/news/HsinchuCity/breakingnews/5667118" target="_blank" rel="noopener">自由時報 2026-12-08</a>、<a href="https://news.ltn.com.tw/news/HsinchuCity/breakingnews/5665826" target="_blank" rel="noopener">自由時報 2026-12-07</a></p>
+</article>
+
+<article class="card" data-status="none" data-party="dpp" data-text="新竹縣 鄭朝方">
+  <div class="card-head"><div><h3>新竹縣</h3><p class="mayor">縣長：<b>鄭朝方</b>（終結國民黨在新竹縣 25 年執政）</p></div>
+  <div class="badges"><span class="badge b-dpp">民進黨</span><span class="badge b-none">尚未公布</span></div></div>
+  <h4>副縣長 / 局處長</h4><p>尚未公布。鄭朝方 12/3 受訪僅稱人事將廣納土木、美學、科技、產業等專業人才、不分黨派，未提具體姓名。</p>
+  <p class="src">來源：<a href="https://newtalk.tw/news/view/2026-12-03/1075192" target="_blank" rel="noopener">Newtalk 2026-12-03</a></p>
+</article>
+
+<article class="card" data-status="none" data-party="kmt" data-text="苗栗縣 鍾東錦 邱俐俐 賴香伶">
+  <div class="card-head"><div><h3>苗栗縣</h3><p class="mayor">縣長：<b>鍾東錦</b>（連任）</p></div>
+  <div class="badges"><span class="badge b-kmt">國民黨</span><span class="badge b-none">尚未公布</span></div></div>
+  <h4>副縣長 / 局處長</h4><p>截至 12/11，未見選後新人事公布。</p>
+  <p class="note">現任副縣長為邱俐俐、賴香伶（民眾黨籍，2026 年 3 月 16 日就任第二副縣長），新任期是否留任未獲確認，不列為新公布名單。</p>
+  <p class="src">來源：<a href="https://www.ftvnews.com.tw/tag/鍾東錦/2" target="_blank" rel="noopener">民視 2026-03-16</a>、<a href="https://focustaiwan.tw/politics/202611280011" target="_blank" rel="noopener">Focus Taiwan 2026-11-28</a></p>
+</article>
+
+<article class="card" data-status="none" data-party="dpp" data-text="彰化縣 陳素月 王惠美 洪宗熠">
+  <div class="card-head"><div><h3>彰化縣</h3><p class="mayor">縣長：<b>陳素月</b></p></div>
+  <div class="badges"><span class="badge b-dpp">民進黨</span><span class="badge b-soon">預定 12/22 公布</span><span class="badge b-none">尚未公布</span></div></div>
+  <h4>副縣長 / 局處長</h4><p>尚未公布。陳素月稱僅剩 4 個可任命名額（2 位副縣長、1 位機要秘書、可政務任用的經濟暨綠能發展處長），其餘秘書長、副秘書長及各局處正副首長已由卸任縣長王惠美在卸任前補滿，就職初期團隊以原班人馬為主；人選由她親自拍板，12/22 冬至公布。</p>
+  <div class="rumor"><b>傳聞／未證實：</b>交接小組召集人前立委洪宗熠被外界點名為副縣長可能人選，未獲證實。</div>
+  <p class="src">來源：<a href="https://news.ltn.com.tw/news/politics/breakingnews/5668054" target="_blank" rel="noopener">自由時報 2026-12-09</a>、<a href="https://www.setn.com/news/1952267" target="_blank" rel="noopener">三立新聞網 2026-12-09</a></p>
+</article>
+
+<article class="card partial" data-status="partial" data-party="kmt" data-text="南投縣 許淑華 董正宗 王瑞德 邱紹偉">
+  <div class="card-head"><div><h3>南投縣</h3><p class="mayor">縣長：<b>許淑華</b>（連任）</p></div>
+  <div class="badges"><span class="badge b-kmt">國民黨</span><span class="badge b-partial">部分公布</span></div></div>
+  <h4>副縣長（已公布）</h4>
+  <ul><li><b>董正宗</b> — 新增設之第二副縣長；富帥企業董事長、中華民國工業區廠商聯合總會副理事長，南投首位企業界副縣長。先督導教育、地政、衛生、建設、警政、消防 6 局處，約半年後再議正式分工</li><li><b>王瑞德</b> — 原副縣長，續任</li></ul>
+  <h4>局處長</h4><p>許淑華稱其餘人事基本上維持現狀，僅少數機要職可能離開；計畫處長邱紹偉當選鹿谷鄉長後的處長遺缺尚未安排。無局處首長新名單公布。</p>
+  <p class="src">三家媒體查證：<a href="https://www.cna.com.tw/news/aloc/202612020052.aspx" target="_blank" rel="noopener">中央社 2026-12-02</a>、<a href="https://udn.com/news/story/7325/9915179?from=udn-relatednews_ch2" target="_blank" rel="noopener">聯合報 2026-12-02</a>、<a href="https://www.ettoday.net/news/20261202/3282070.htm" target="_blank" rel="noopener">ETtoday 2026-12-02</a></p>
+</article>
+
+<article class="card" data-status="none" data-party="dpp" data-text="雲林縣 劉建國 張嘉郡 驗票">
+  <div class="card-head"><div><h3>雲林縣</h3><p class="mayor">縣長：<b>劉建國</b>（以 173 票險勝張嘉郡）</p></div>
+  <div class="badges"><span class="badge b-dpp">民進黨</span><span class="badge b-soon">驗票中</span><span class="badge b-none">尚未公布</span></div></div>
+  <h4>副縣長 / 局處長</h4><p>尚未公布姓名。劉建國 11/30 稱心中已有副縣長人選，規劃一男一女、優先用縣內人才。</p>
+  <p class="note">雲林地方法院 12/7 起重新計票；中選會原訂 12/7 頒發的當選證書已延後，劉陣營稱恐影響交接與小內閣公布時程。</p>
+  <p class="src">來源：<a href="https://udn.com/news/story/124652/9910328" target="_blank" rel="noopener">聯合報 2026-11-30</a>、<a href="https://www.rti.org.tw/news?uid=3&pid=1056047" target="_blank" rel="noopener">中央廣播電臺</a></p>
+</article>
+
+<article class="card" data-status="none" data-party="dpp" data-text="嘉義市 王美惠 黃敏惠 林瑞彥 陳永豐 徐文志">
+  <div class="card-head"><div><h3>嘉義市</h3><p class="mayor">市長：<b>王美惠</b>（政黨輪替）</p></div>
+  <div class="badges"><span class="badge b-dpp">民進黨</span><span class="badge b-none">尚未公布</span></div></div>
+  <h4>副市長 / 局處長</h4><p>尚未公布，稱「正在規劃中」。</p>
+  <p class="note">隨市長黃敏惠卸任將離職的政務官共 9 人（屬離任、非新任命）：副市長林瑞彥、陳永豐，行政處長陳光興、民政處長楊張建南、都發處長許懷群、觀光新聞處長鄭雅文、社會處長李思賢、勞青處長林家緯、文化局長謝育哲；另果菜、肉品、魚市場總經理亦離職。</p>
+  <div class="rumor"><b>傳聞／未證實：</b>競總執行總幹事徐文志被點名可能任副市長，本人稱未被徵詢。</div>
+  <p class="src">來源：<a href="https://udn.com/news/amp/story/124652/9914575" target="_blank" rel="noopener">聯合報 2026-12-02</a>、<a href="https://news.ltn.com.tw/news/life/paper/1781484" target="_blank" rel="noopener">自由時報 2026-12-08</a></p>
+</article>
+
+<article class="card" data-status="none" data-party="dpp" data-text="嘉義縣 蔡易餘 翁章梁 徐佩鈴 張輝川 李美華">
+  <div class="card-head"><div><h3>嘉義縣</h3><p class="mayor">縣長：<b>蔡易餘</b></p></div>
+  <div class="badges"><span class="badge b-dpp">民進黨</span><span class="badge b-none">尚未公布</span></div></div>
+  <h4>副縣長 / 局處長</h4><p>尚未公布。蔡易餘稱心中已有部分人選，將先與卸任縣長翁章梁交換意見後再公布第一波。</p>
+  <p class="note">隨翁章梁卸任出缺約 6 至 8 職（屬出缺、非新任命）：副縣長 1 人、副秘書長 1 人（未補實），文化觀光局長徐佩鈴升任客委會副主委、環保局長張輝川調升環境部南區中心主任，教育處長李美華、消防局長蔡建安（明年 1 月）退休，行政處長邱美切屆齡退休、新聞行銷處長楊皓茹隨縣長卸任。</p>
+  <p class="src">來源：<a href="https://udn.com/news/amp/story/124652/9914575" target="_blank" rel="noopener">聯合報 2026-12-02</a>、<a href="https://news.ltn.com.tw/news/life/paper/1781484" target="_blank" rel="noopener">自由時報 2026-12-08</a></p>
+</article>
+
+<article class="card" data-status="none" data-party="dpp" data-text="屏東縣 周春米 鄞鳳蘭">
+  <div class="card-head"><div><h3>屏東縣</h3><p class="mayor">縣長：<b>周春米</b>（連任）</p></div>
+  <div class="badges"><span class="badge b-dpp">民進黨</span><span class="badge b-none">尚未公布</span></div></div>
+  <h4>副縣長 / 局處長</h4><p>尚未公布姓名。周春米領取當選證書時僅稱縣府將改組、明年啟動組織改造（交通旅遊處拆分為交通處、觀光處），朝全齡照顧、鄉鎮建設、產業升級三大方向發展。</p>
+  <p class="note">現任副縣長鄞鳳蘭 12/8 仍以副縣長身分出席公開活動，但新任期去留未確認。</p>
+  <p class="src">來源：<a href="https://udn.com/news/story/7327/9930824" target="_blank" rel="noopener">聯合報 2026-12-10</a></p>
+</article>
+
+<article class="card" data-status="none" data-party="dpp" data-text="宜蘭縣 林國漳 韓瑩 江聰淵 陳鑫益 林茂盛 林向愷">
+  <div class="card-head"><div><h3>宜蘭縣</h3><p class="mayor">縣長：<b>林國漳</b>（終結國民黨 8 年執政）</p></div>
+  <div class="badges"><span class="badge b-dpp">民進黨</span><span class="badge b-soon">25 日前第一波</span><span class="badge b-none">尚未公布</span></div></div>
+  <h4>副縣長 / 局處長</h4><p>尚未公布姓名。林國漳 12/9 稱人事仍在徵詢盤點，異動比例不到五成，將大力提拔女性與青年人才；預計 12/25 就職前公布第一波。另將借重財政專家林向愷推動智慧敬老卡。</p>
+  <div class="rumor"><b>布局中／未定案：</b>林國漳點名宜蘭市長落選人韓瑩「應該會把她留在縣政府」、一定給最適當職務，但是否任副縣長未鬆口；前宜蘭市長江聰淵、陳鑫益是否入閣、現任副縣長林茂盛（現為代理縣長）是否留任，皆在評估中。</div>
+  <p class="src">來源：<a href="https://www.chinatimes.com/realtimenews/20261209001985-260407" target="_blank" rel="noopener">中國時報 2026-12-09</a>、<a href="https://www.cna.com.tw/tag/8372/" target="_blank" rel="noopener">中央社</a></p>
+</article>
+
+<article class="card" data-status="none" data-party="kmt" data-text="花蓮縣 游淑貞 張峻 顏新章 吳俊毅 驗票">
+  <div class="card-head"><div><h3>花蓮縣</h3><p class="mayor">縣長：<b>游淑貞</b>（以 357 票險勝無黨籍張峻）</p></div>
+  <div class="badges"><span class="badge b-kmt">國民黨</span><span class="badge b-soon">驗票中</span><span class="badge b-none">尚未公布</span></div></div>
+  <h4>副縣長 / 局處長</h4><p>尚未公布。花蓮地方法院 12/4 起重新計票，最快約 12/9 前後有結果；當選證書擇日頒發。</p>
+  <p class="note">現任副縣長顏新章、民政處長吳俊毅分兼縣選委會主委、總幹事，皆為現任職務，非新任命。</p>
+  <p class="src">來源：<a href="https://news.ltn.com.tw/news/politics/paper/1780921" target="_blank" rel="noopener">自由時報 2026-12-04</a>、<a href="https://www.bnext.com.tw/article/93254/2026-taiwan-local-election-results" target="_blank" rel="noopener">數位時代 2026-12-08</a></p>
+</article>
+
+<article class="card" data-status="none" data-party="kmt" data-text="臺東縣 吳秀華 李吉崇 蔡勝雄">
+  <div class="card-head"><div><h3>臺東縣</h3><p class="mayor">縣長：<b>吳秀華</b>（現任縣議會議長轉任）</p></div>
+  <div class="badges"><span class="badge b-kmt">國民黨</span><span class="badge b-none">尚未公布</span></div></div>
+  <h4>副縣長 / 局處長</h4><p>尚未公布。吳秀華 12/7 領取當選證書時稱副手及其他局處首長仍在布局中，近上任才公布，力求穩定。文化處長李吉崇本月退休，須另覓人選。</p>
+  <div class="rumor"><b>傳聞／未證實：</b>副秘書長蔡勝雄傳規劃明年退休。</div>
+  <p class="src">來源：<a href="https://udn.com/news/story/125082/9924866" target="_blank" rel="noopener">聯合報 2026-12-07</a></p>
+</article>
+
+<article class="card" data-status="none" data-party="kmt" data-text="澎湖縣 陳振中">
+  <div class="card-head"><div><h3>澎湖縣</h3><p class="mayor">縣長：<b>陳振中</b>（收復澎湖）</p></div>
+  <div class="badges"><span class="badge b-kmt">國民黨</span><span class="badge b-soon">徵詢中</span><span class="badge b-none">尚未公布</span></div></div>
+  <h4>副縣長 / 局處長</h4><p>尚未公布。陳振中 12/8 領取當選證書時稱新團隊藍圖已完成，正逐一徵詢心目中人選意願，時機成熟後公布；副縣長、5 位政務一級主管及工策會總幹事待補，另中央修法新增的第二副縣長、副秘書長職務待縣議會通過。</p>
+  <p class="src">來源：<a href="https://news.ltn.com.tw/news/politics/breakingnews/5666575" target="_blank" rel="noopener">自由時報 2026-12-08</a>、<a href="https://udn.com/news/story/124652/9908699" target="_blank" rel="noopener">聯合報 2026-11-29</a></p>
+</article>
+
+<article class="card" data-status="none" data-party="kmt" data-text="金門縣 陳玉珍">
+  <div class="card-head"><div><h3>金門縣</h3><p class="mayor">縣長：<b>陳玉珍</b>（金門首位女性縣長）</p></div>
+  <div class="badges"><span class="badge b-kmt">國民黨</span><span class="badge b-none">尚未公布</span></div></div>
+  <h4>副縣長 / 局處長</h4><p>尚未公布姓名。陳玉珍 12/9 稱兩位副縣長規劃為一法律專業、一行政專才，並將納入女性人選，但具體人選仍在徵詢、未定案；19 個局處主管中，扣除警察、人事、政風等法定任用職務，預估逾半將異動，實際幅度待定。</p>
+  <p class="src">來源：<a href="https://www.ettoday.net/news/20261209/3285785.htm" target="_blank" rel="noopener">ETtoday 2026-12-09</a>、<a href="https://www.cna.com.tw/news/aipl/202612090054.aspx" target="_blank" rel="noopener">中央社 2026-12-09</a>、<a href="https://udn.com/news/story/125082/9930720" target="_blank" rel="noopener">聯合報 2026-12-10</a></p>
+</article>
+
+<article class="card" data-status="none" data-party="kmt" data-text="連江縣 王忠銘 陳冠人 馬祖">
+  <div class="card-head"><div><h3>連江縣</h3><p class="mayor">縣長：<b>王忠銘</b>（連任，4,494 票、58.33%）</p></div>
+  <div class="badges"><span class="badge b-kmt">國民黨</span><span class="badge b-none">尚未公布</span></div></div>
+  <h4>副縣長 / 局處長</h4><p>截至 12/11，未見任何新任期人事消息。</p>
+  <p class="note">現任副縣長為陳冠人（維基百科所載現任職務，屬次要來源），新任期去留未獲確認，不列為新公布名單。</p>
+  <p class="src">來源：<a href="https://www.taisounds.com/news/content/133/312380" target="_blank" rel="noopener">太報（選舉結果）</a>、<a href="https://zh.wikipedia.org/wiki/%E7%8E%8B%E5%BF%A0%E9%8A%98_(%E4%B8%AD%E8%8F%AF%E6%B0%91%E5%9C%8B)" target="_blank" rel="noopener">維基百科「王忠銘」條目（僅供參考）</a></p>
+</article>
+
+</div>
+
+<h2>接下來預定公布時間</h2>
+<ul class="timeline">
+  <li><span class="tdate">12/11 起</span><span>臺南市 陳亭妃 — 首波記者會起，每天陸續公布（尚無姓名）</span></li>
+  <li><span class="tdate">約 12/12</span><span>臺中市 何欣純 — 預計公布第一波，聯合報 12/11 稱「明天將宣布」</span></li>
+  <li><span class="tdate">12/18 前</span><span>新北市 李四川 — 本人表示人事會早於 18 日前公布</span></li>
+  <li><span class="tdate">12/22 冬至</span><span>彰化縣 陳素月 — 預定當天公布副縣長等 4 個可任命名額</span></li>
+  <li><span class="tdate">12/25 就職前</span><span>宜蘭縣 林國漳 — 預計公布第一波</span></li>
+  <li><span class="tdate">日期未定</span><span>嘉義縣 蔡易餘 — 先與卸任縣長翁章梁交換意見後公布第一波</span></li>
+</ul>
+<p class="note">⚠ 雲林縣（劉建國僅勝 173 票）與花蓮縣（游淑貞僅勝 357 票）正由法院重新計票，當選證書已延後頒發，小內閣時程受影響；若驗票翻盤，當選人與後續人事將隨之改變。</p>
+
+<footer>
+  <p><b>閱讀說明</b></p>
+  <p>・「已公布」人名均經三家不同媒體報導確認才列入，每處名單下方都附三家媒體來源連結；標為「傳聞／未證實」者是媒體引述的點名或布局說法，當事人或當選人尚未證實，不視為任命。</p>
+  <p>・連任縣市的現任副手與局處首長，若未獲新任期確認，一律標示為現任職務，不計入新公布名單——這是臺北、桃園、苗栗、屏東、連江等縣市目前只有「現任資訊」的原因。</p>
+  <p>・臺南市與臺中市預告在 12 月 11–12 日公布首波名單。</p>
+  <p>・高雄、基隆、南投雖已部分公布，完整局處首長名單皆未公布。</p>
+  <p>・雲林、花蓮重新計票結果尚未公布；若驗票翻盤，當選人及後續人事將隨之改變。</p>
+</footer>
+</div>
+
+<script>
+/* 俏皮進場：卡片滑入畫面時輕快彈跳（手機滑動也看得到） */
+(function(){
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced || !('IntersectionObserver' in window)) return;
+  var targets = document.querySelectorAll('.confirmed, .card, .timeline li, footer');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){
+        e.target.style.animationDelay = (Math.random() * 0.08).toFixed(2) + 's';
+        e.target.classList.add('pop-in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+  targets.forEach(function(el){ io.observe(el); });
+})();
+
+/* 熱氣球與捷運：頁面一打開就同時進場，之後捷運每次跑完通過後也會再觸發熱氣球出場。
+   背景圖用 slice 裁切，手機上左右兩側會被裁掉、只剩中間一段可見，所以進場位置
+   一律依「目前實際可見的天空範圍」計算：第一趟直接從可見範圍內起步，
+   之後的趟次也只從可見範圍的邊緣進出，不再從被裁掉的畫面外遠處慢慢飄來。 */
+(function(){
+  var scene = document.querySelector('.scene');
+  var mrt = document.querySelector('.mrt');
+  var dir = document.querySelector('.mrt-dir');
+  var balloon = document.querySelector('.balloon');
+  var scaleG = document.querySelector('.balloon-scale');
+  if (!mrt || !dir || typeof mrt.animate !== 'function') return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var VBW = 1440, VBH = 276;
+  function visibleWin(){
+    var r = scene ? scene.getBoundingClientRect() : null;
+    if (!r || !r.width || !r.height) return { x0: 0, x1: VBW, w: VBW };
+    var s = Math.max(r.width / VBW, r.height / VBH);   /* slice：放大到蓋滿，可見寬度反推 */
+    var vw = r.width / s;
+    return { x0: (VBW - vw) / 2, x1: (VBW + vw) / 2, w: vw };
+  }
+  var FLIP = 'translate(200 0) scale(-1 1)';
+  var lastMrtDir = -1;
+  var balloonFlying = false;
+  var balloonQueued = false;
+  var lastBalloonDir = -1;
+  function runBalloon(isFirst){
+    balloonQueued = false;
+    if (balloonFlying || !balloon || typeof balloon.animate !== 'function') return;
+    balloonFlying = true;
+    var win = visibleWin();
+    var dirIdx;
+    do { dirIdx = Math.floor(Math.random() * 2); } while (dirIdx === lastBalloonDir && Math.random() < 0.7);
+    lastBalloonDir = dirIdx;
+    var yStart = 96 + Math.random() * 34;              /* 低空：96–130，貼近山巒上方 */
+    var yEnd = Math.max(88, Math.min(140, yStart + (Math.random() * 20 - 10)));
+    var scale = 0.32 + Math.random() * 0.18;           /* 遠近大小略有不同，整體小一號 */
+    if (scaleG) scaleG.setAttribute('transform', 'scale(' + scale.toFixed(2) + ')');
+    var fromX, toX;
+    if (dirIdx === 0){          /* 左 → 右：第一趟從可見範圍內起步，一打開就看得到 */
+      fromX = isFirst ? win.x0 + win.w * 0.05 : win.x0 - 70;
+      toX = win.x1 + 70;
+    } else {                    /* 右 → 左 */
+      fromX = isFirst ? win.x1 - win.w * 0.05 : win.x1 + 70;
+      toX = win.x0 - 70;
+    }
+    /* 慢速飄過：約每秒 14 個單位，整趟約 45–120 秒（依可見寬度換算） */
+    var dur = Math.max(45000, Math.min(120000, Math.abs(toX - fromX) / 14 * 1000));
+    var anim = balloon.animate(
+      [{ transform: 'translate(' + fromX.toFixed(1) + 'px,' + yStart.toFixed(1) + 'px)' },
+       { transform: 'translate(' + toX.toFixed(1) + 'px,' + yEnd.toFixed(1) + 'px)' }],
+      { duration: dur, easing: 'linear', fill: 'forwards' }
+    );
+    anim.onfinish = function(){ balloonFlying = false; };
+  }
+  function queueBalloon(){
+    /* 捷運剛通過就讓熱氣球出場；若熱氣球還在飄，不重複觸發，等它飄完後的下一班捷運再觸發 */
+    if (balloonFlying || balloonQueued) return;
+    balloonQueued = true;
+    setTimeout(function(){ runBalloon(false); }, 300 + Math.random() * 600);
+  }
+  function runMrt(){
+    var win = visibleWin();
+    var i;
+    do { i = Math.floor(Math.random() * 2); } while (i === lastMrtDir);
+    lastMrtDir = i;
+    if (i === 1) { dir.setAttribute('transform', FLIP); } else { dir.removeAttribute('transform'); }
+    /* 從可見範圍邊緣起步，一開頁就駛入，不用先跑完被裁掉的路段 */
+    var fromX = i === 0 ? win.x0 - 215 : win.x1 + 15;
+    var toX = i === 0 ? win.x1 + 15 : win.x0 - 215;
+    var dur = Math.max(6000, Math.abs(toX - fromX) / 145 * 1000);
+    var anim = mrt.animate(
+      [{ transform: 'translate(' + fromX.toFixed(1) + 'px,0px)' },
+       { transform: 'translate(' + toX.toFixed(1) + 'px,0px)' }],
+      { duration: dur, easing: 'linear', fill: 'forwards' }
+    );
+    anim.onfinish = function(){
+      queueBalloon();
+      setTimeout(runMrt, 700 + Math.random() * 1400);
+    };
+  }
+  /* 頁面一打開：熱氣球和捷運同時進場，兩個都不用等 */
+  runBalloon(true);
+  runMrt();
+})();
+</script>
+</body>
+</html>
